@@ -15,8 +15,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["@cloudflare/workers-types"]
+    "types": ["@types/node"]
   },
-  "include": ["src", "functions"],
+  "include": ["src", "api", "lib"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
