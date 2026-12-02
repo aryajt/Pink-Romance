@@ -1,0 +1,26 @@
+// Cloudflare Workers configuration
+{
+  "name": "pink-romance-api",
+  "main": "functions/_middleware.ts",
+  "compatibility_date": "2023-12-01",
+  "node_compat": true,
+  
+  // D1 Database binding
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pink-romance-db",
+      "database_id": "YOUR_DATABASE_ID_HERE"
+    }
+  ],
+  
+  // Environment variables
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+  
+  // Build configuration
+  "build": {
+    "command": "npm run build"
+  }
+}
