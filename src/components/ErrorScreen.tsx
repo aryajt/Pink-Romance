@@ -30,15 +30,6 @@ const ErrorScreen = () => {
         </p>
 
         <div className="bg-pink-50 rounded-2xl p-6 mb-6 text-right">
-          <p className="text-pink-600 mb-3">
-            برای استفاده از این برنامه، باید از لینک اختصاصی خودت استفاده کنی 💗
-          </p>
-          <p className="text-pink-500 text-sm mb-3">
-            لینک باید شامل شناسه (ID) تو باشه
-          </p>
-          <p className="text-pink-400 text-xs">
-            برای ساخت لینک اختصاصی به <a href="/setup" className="underline font-semibold">/setup</a> برو
-          </p>
         </div>
 
         <motion.div
