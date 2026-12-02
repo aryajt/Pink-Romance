@@ -1,7 +1,9 @@
 // Cloudflare Pages Functions middleware
 // Handles CORS and common headers
 
-export async function onRequest(context: any) {
+import type { PagesFunction } from './types';
+
+export const onRequest: PagesFunction = async (context) => {
   const { request, next } = context;
 
   // Handle CORS preflight
@@ -30,4 +32,4 @@ export async function onRequest(context: any) {
     statusText: response.statusText,
     headers,
   });
-}
+};

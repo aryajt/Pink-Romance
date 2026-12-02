@@ -1,9 +1,11 @@
 // GET /api/admin/visits - Get all visits with details
 // GET /api/admin/visits/:sessionId - Get specific visit details
 
-export async function onRequestGet(context: any) {
+import type { PagesFunction, Env } from '../../types';
+
+export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env, params } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
     // Basic authentication check
@@ -12,7 +14,7 @@ export async function onRequestGet(context: any) {
       return jsonResponse({ success: false, error: 'Unauthorized' }, 401);
     }
 
-    const sessionId = params?.sessionId;
+    const sessionId = typeof params?.sessionId === 'string' ? params.sessionId : undefined;
 
     // Get specific visit details
     if (sessionId) {
@@ -42,7 +44,7 @@ export async function onRequestGet(context: any) {
     console.error('Error fetching visits:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 async function getVisitDetails(db: D1Database, sessionId: string) {
   try {

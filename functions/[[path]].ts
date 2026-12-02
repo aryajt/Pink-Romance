@@ -1,13 +1,15 @@
 // Catch-all route for client-side routing
 // This ensures React Router works properly with Cloudflare Pages
 
-export async function onRequest(context: any) {
-  const { request, env, next } = context;
+import type { PagesFunction, Env } from './types';
+
+export const onRequest: PagesFunction<Env> = async (context) => {
+  const { request, env } = context;
   const url = new URL(request.url);
 
   // Let API routes pass through
   if (url.pathname.startsWith('/api/')) {
-    return next();
+    return new Response('Not found', { status: 404 });
   }
 
   // For all other routes, serve the index.html (SPA routing)
@@ -32,4 +34,4 @@ export async function onRequest(context: any) {
     // If anything fails, try to serve index.html
     return env.ASSETS.fetch(new URL('/', request.url));
   }
-}
+};

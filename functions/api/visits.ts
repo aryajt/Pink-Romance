@@ -1,16 +1,19 @@
 // POST /api/visits - Create a new visit
 // POST /api/visits/complete - Mark visit as complete
 
-export async function onRequestPost(context: any) {
+import type { PagesFunction, Env } from '../types';
+
+export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
     const url = new URL(request.url);
     
     // Handle completion endpoint
     if (url.pathname.endsWith('/complete')) {
-      const { sessionId } = await request.json();
+      const body = await request.json() as any;
+      const { sessionId } = body;
 
       if (!sessionId) {
         return jsonResponse({ success: false, error: 'Missing sessionId' }, 400);
@@ -31,7 +34,8 @@ export async function onRequestPost(context: any) {
     }
 
     // Handle create endpoint
-    const { sessionId, visitorId, visitorName } = await request.json();
+    const body = await request.json() as any;
+    const { sessionId, visitorId, visitorName } = body;
 
     // Validate input
     if (!sessionId || !visitorId || !visitorName) {
@@ -52,7 +56,7 @@ export async function onRequestPost(context: any) {
     console.error('Error creating visit:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 function jsonResponse(data: any, status = 200) {
   return new Response(JSON.stringify(data), {

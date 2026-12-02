@@ -1,12 +1,15 @@
 // POST /api/users - Create or update user
 // GET /api/users/:id - Get user by ID
 
-export async function onRequestPost(context: any) {
+import type { PagesFunction, Env } from '../types';
+
+export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
-    const { userId, userName } = await request.json();
+    const body = await request.json() as any;
+    const { userId, userName } = body;
 
     // Validate input
     if (!userId || !userName) {
@@ -49,14 +52,14 @@ export async function onRequestPost(context: any) {
     console.error('Error saving user:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
-export async function onRequestGet(context: any) {
+export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, params } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
-    const userId = params?.id;
+    const userId = typeof params?.id === 'string' ? params.id : undefined;
 
     if (!userId) {
       return jsonResponse({ success: false, error: 'Missing user ID' }, 400);
@@ -83,7 +86,7 @@ export async function onRequestGet(context: any) {
     console.error('Error fetching user:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 function jsonResponse(data: any, status = 200) {
   return new Response(JSON.stringify(data), {

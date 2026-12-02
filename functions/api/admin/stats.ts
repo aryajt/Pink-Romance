@@ -1,12 +1,13 @@
 // GET /api/admin/stats - Get dashboard statistics
 
-export async function onRequestGet(context: any) {
+import type { PagesFunction, Env } from '../../types';
+
+export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
     // Basic authentication check
-    // In production, use Cloudflare Access or proper auth
     const authHeader = request.headers.get('Authorization');
     if (env.ADMIN_SECRET && authHeader !== `Bearer ${env.ADMIN_SECRET}`) {
       return jsonResponse({ success: false, error: 'Unauthorized' }, 401);
@@ -63,7 +64,7 @@ export async function onRequestGet(context: any) {
     console.error('Error fetching stats:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 function jsonResponse(data: any, status = 200) {
   return new Response(JSON.stringify(data), {

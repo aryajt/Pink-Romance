@@ -1,12 +1,14 @@
 // POST /api/events - Record a click event
 
-export async function onRequestPost(context: any) {
+import type { PagesFunction, Env } from '../types';
+
+export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
-    const { sessionId, visitorId, visitorName, eventType, questionNumber, eventData } =
-      await request.json();
+    const body = await request.json() as any;
+    const { sessionId, visitorId, visitorName, eventType, questionNumber, eventData } = body;
 
     // Validate input
     if (!sessionId || !visitorId || !visitorName || !eventType) {
@@ -27,7 +29,7 @@ export async function onRequestPost(context: any) {
     console.error('Error recording event:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 function jsonResponse(data: any, status = 200) {
   return new Response(JSON.stringify(data), {

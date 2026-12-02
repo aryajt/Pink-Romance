@@ -1,12 +1,14 @@
 // POST /api/answers - Save an answer
 
-export async function onRequestPost(context: any) {
+import type { PagesFunction, Env } from '../types';
+
+export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
-    const { sessionId, visitorId, visitorName, questionNumber, questionText, answer } =
-      await request.json();
+    const body = await request.json() as any;
+    const { sessionId, visitorId, visitorName, questionNumber, questionText, answer } = body;
 
     // Validate input
     if (!sessionId || !visitorId || !visitorName || !questionNumber || !questionText || !answer) {
@@ -27,7 +29,7 @@ export async function onRequestPost(context: any) {
     console.error('Error saving answer:', error);
     return jsonResponse({ success: false, error: error.message }, 500);
   }
-}
+};
 
 function jsonResponse(data: any, status = 200) {
   return new Response(JSON.stringify(data), {

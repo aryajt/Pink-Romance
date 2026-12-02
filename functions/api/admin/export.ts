@@ -1,8 +1,10 @@
 // GET /api/admin/export - Export visits as CSV
 
-export async function onRequestGet(context: any) {
+import type { PagesFunction, Env } from '../../types';
+
+export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
-  const db: D1Database = env.DB;
+  const db = env.DB;
 
   try {
     // Basic authentication check
@@ -77,4 +79,4 @@ export async function onRequestGet(context: any) {
     console.error('Error exporting CSV:', error);
     return new Response('Export failed', { status: 500 });
   }
-}
+};
