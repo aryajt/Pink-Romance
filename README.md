@@ -4,7 +4,8 @@ A beautiful, personalized romantic web application built for Cloudflare infrastr
 
 ## 🌟 Features
 
-- **Personalized URLs**: Each visitor gets a unique URL with their ID and name
+- **Personalized URLs**: Each visitor gets a unique URL with their ID
+- **Setup System**: Create user accounts with `/setup` - then share short links with ID only!
 - **Interactive Questionnaire**: 4 romantic questions with playful YES/NO interactions
 - **Date Selection**: Beautiful date and time picker for scheduling romantic dates
 - **Admin Dashboard**: Complete reporting system with detailed analytics
@@ -110,9 +111,27 @@ See `migrations/0001_initial_schema.sql` for complete schema.
 
 ## 📱 Usage
 
-### For Visitors
+### Setup New Users (Recommended)
 
-Access the application with a personalized URL:
+1. Go to the Setup page:
+   ```
+   https://your-domain.com/setup
+   ```
+
+2. Enter ID and name (e.g., ID: `1`, Name: `الینا`)
+
+3. Click "ساخت لینک 💗" to generate a personalized link
+
+4. Copy and share the generated link:
+   ```
+   https://your-domain.com/?id=1
+   ```
+
+The app will automatically fetch the name from the database!
+
+### Legacy Method (Still Supported)
+
+Access with ID and name in URL:
 ```
 https://your-domain.com/?id=1&name=الینا
 ```

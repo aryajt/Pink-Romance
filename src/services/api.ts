@@ -128,6 +128,23 @@ export async function completeVisit(sessionId: string): Promise<void> {
   });
 }
 
+/**
+ * Save or update user
+ */
+export async function saveUser(userId: string, userName: string): Promise<void> {
+  await apiRequest('/users', 'POST', {
+    userId,
+    userName,
+  });
+}
+
+/**
+ * Get user by ID
+ */
+export async function getUserById(userId: string): Promise<{ userId: string; userName: string }> {
+  return apiRequest(`/users/${userId}`, 'GET');
+}
+
 // Admin API calls
 
 /**
