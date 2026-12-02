@@ -27,7 +27,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(401).json({ success: false, error: 'Unauthorized' });
     }
 
-    const sessionId = typeof req.query.sessionId === 'string' ? req.query.sessionId : undefined;
+    // Handle both /api/admin/visits/:id and /api/admin/visits?sessionId=xxx
+    const pathParts = req.url?.split('/') || [];
+    const idFromPath = pathParts[pathParts.length - 1];
+    const sessionIdFromQuery = req.query.sessionId;
+    
+    const sessionId = typeof sessionIdFromQuery === 'string' ? sessionIdFromQuery : 
+                     (idFromPath !== 'visits' && idFromPath && !idFromPath.includes('?')) ? idFromPath : undefined;
 
     // Get specific visit details
     if (sessionId) {

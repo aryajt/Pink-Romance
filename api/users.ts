@@ -66,8 +66,13 @@ async function handlePost(req: VercelRequest, res: VercelResponse) {
 }
 
 async function handleGet(req: VercelRequest, res: VercelResponse) {
-  const { id } = req.query;
-  const userId = typeof id === 'string' ? id : undefined;
+  // Handle both /api/users/:id and /api/users?id=xxx
+  const pathParts = req.url?.split('/') || [];
+  const idFromPath = pathParts[pathParts.length - 1];
+  const idFromQuery = req.query.id;
+  
+  const userId = typeof idFromQuery === 'string' ? idFromQuery : 
+                 (idFromPath !== 'users' && idFromPath) ? idFromPath : undefined;
 
   if (!userId) {
     return res.status(400).json({ success: false, error: 'Missing user ID' });
