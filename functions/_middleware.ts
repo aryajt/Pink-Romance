@@ -2,7 +2,7 @@
 // Handles CORS and common headers
 
 export async function onRequest(context: any) {
-  const { request, next, env } = context;
+  const { request, next } = context;
 
   // Handle CORS preflight
   if (request.method === 'OPTIONS') {

@@ -1,10 +1,6 @@
 // POST /api/visits - Create a new visit
 // POST /api/visits/complete - Mark visit as complete
 
-interface Env {
-  DB: D1Database;
-}
-
 export async function onRequestPost(context: any) {
   const { request, env } = context;
   const db: D1Database = env.DB;

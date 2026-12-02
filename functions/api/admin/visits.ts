@@ -1,11 +1,6 @@
 // GET /api/admin/visits - Get all visits with details
 // GET /api/admin/visits/:sessionId - Get specific visit details
 
-interface Env {
-  DB: D1Database;
-  ADMIN_SECRET?: string;
-}
-
 export async function onRequestGet(context: any) {
   const { request, env, params } = context;
   const db: D1Database = env.DB;
@@ -17,7 +12,6 @@ export async function onRequestGet(context: any) {
       return jsonResponse({ success: false, error: 'Unauthorized' }, 401);
     }
 
-    const url = new URL(request.url);
     const sessionId = params?.sessionId;
 
     // Get specific visit details

@@ -1,9 +1,5 @@
 // POST /api/date-submissions - Submit date selection
 
-interface Env {
-  DB: D1Database;
-}
-
 export async function onRequestPost(context: any) {
   const { request, env } = context;
   const db: D1Database = env.DB;

@@ -1,10 +1,5 @@
 // GET /api/admin/stats - Get dashboard statistics
 
-interface Env {
-  DB: D1Database;
-  ADMIN_SECRET?: string;
-}
-
 export async function onRequestGet(context: any) {
   const { request, env } = context;
   const db: D1Database = env.DB;
